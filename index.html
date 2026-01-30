@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3rd Anniversary - Noviana Ramayanti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="mySong" loop>
+        <source src="love_song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="cover" class="cover">
+        <div class="cover-content">
+            <p class="subtitle">Special for</p>
+            <h1>My Queen</h1>
+            <p class="names">Noviana Ramayanti</p>
+            <button onclick="bukaUndangan()">Buka Surat Cinta</button>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+        <section class="hero">
+            <div class="glass-card">
+                <p class="anniv-count">Happy 3rd Anniversary</p>
+                <h2 class="title">Noviana Ramayanti Sayaangkuuu Cintakuuu My queen❤️</h2>
+                <p class="date">17 Februari 2026</p>
+                <div class="divider"></div>
+                <div class="romantic-text">
+                    <p>Teruntuk Sayaangku,</p>
+                    <p>Tiga tahun ini adalah perjalanan terindah dalam hidupku. Terima kasih telah menjadi bagian dari ceritaku, menjadi alasan aku tersenyum setiap pagi.</p>
+                </div>
+
+                <div class="carousel-section">
+                    <p class="gallery-title">Memories of Us</p>
+                    <div class="slider">
+                        <div class="slides" id="slide-wrapper">
+                            <div class="slide"><img src="1.jpg"></div>
+                            <div class="slide"><img src="2.jpg"></div>
+                            <div class="slide"><img src="3.jpg"></div>
+                            <div class="slide"><img src="4.jpg"></div>
+                            <div class="slide"><img src="5.jpg"></div>
+                            <div class="slide"><img src="6.jpg"></div>
+                            <div class="slide"><img src="7.jpg"></div>
+                        </div>
+                        <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                        <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+                    </div>
+                </div>
+
+                <div class="romantic-text">
+                    <p>Mencintaimu adalah hal terindah yang pernah kulakukan.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Selamanya bersamamu,</p>
+            <p class="my-signature">Sayaangku</p>
+        </footer>
+    </main>
+
+    <script>
+        function bukaUndangan() {
+            document.getElementById('cover').classList.add('fade-out');
+            document.getElementById('main-content').classList.remove('hidden');
+            document.getElementById('mySong').play();
+            setTimeout(() => {
+                document.getElementById('cover').style.display = 'none';
+            }, 1000);
+        }
+
+        let currentIdx = 0;
+        function moveSlide(n) {
+            const wrapper = document.getElementById('slide-wrapper');
+            const totalSlides = document.querySelectorAll('.slide').length;
+            currentIdx = (currentIdx + n + totalSlides) % totalSlides;
+            wrapper.style.transform = `translateX(${-currentIdx * 100}%)`;
+        }
+
+        // Auto slide setiap 4 detik
+        setInterval(() => moveSlide(1), 4000);
+    </script>
+</body>
+</html>

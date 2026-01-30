@@ -1,0 +1,84 @@
+:root {
+    --accent: #e0a96d;
+    --text: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #121212 url('6.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+}
+
+body::before {
+    content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75); z-index: -1;
+}
+
+.cover {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('6.jpg');
+    background-size: cover; background-position: center;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; z-index: 1000; transition: 1s ease; text-align: center;
+}
+
+.cover.fade-out { opacity: 0; pointer-events: none; transform: scale(1.1); }
+
+.hidden { display: none; }
+
+.hero { padding: 60px 20px; display: flex; justify-content: center; }
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    padding: 40px 20px;
+    border-radius: 20px;
+    max-width: 450px; /* Ukuran card dikecilkan */
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); margin: 15px 0; }
+
+.divider { width: 40px; height: 1px; background: var(--accent); margin: 20px auto; }
+
+/* Carousel Style - UKURAN KECIL */
+.carousel-section { margin: 30px 0; }
+
+.gallery-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 15px; font-style: italic; }
+
+.slider {
+    position: relative;
+    width: 280px;  /* Lebar foto kecil */
+    height: 350px; /* Tinggi foto kecil */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 3px solid rgba(255,255,255,0.2);
+}
+
+.slides { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.slide { min-width: 100%; height: 100%; }
+
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(0,0,0,0.2); color: white; border: none;
+    padding: 10px; cursor: pointer; border-radius: 50%; font-size: 12px;
+}
+
+.prev { left: 5px; }
+.next { right: 5px; }
+
+footer { text-align: center; padding-bottom: 50px; }
+.my-signature { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--accent); }
+
+button {
+    padding: 10px 25px; background: transparent; color: white;
+    border: 1px solid var(--accent); cursor: pointer; border-radius: 20px;
+}
